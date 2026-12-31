@@ -22,3 +22,5 @@ local.db*
 *.pem
 npm-debug.log*
 *.tsbuildinfo
+.vercel
+.env*
