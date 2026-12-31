@@ -28,7 +28,8 @@ function resolveUrl(): string {
 }
 
 function createDb() {
-  _client = createClient({ url: resolveUrl() });
+  const authToken = process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
+  _client = createClient({ url: resolveUrl(), authToken });
   return drizzle(_client, { schema });
 }
 
