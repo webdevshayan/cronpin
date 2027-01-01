@@ -1,0 +1,23 @@
+# CronPin
+
+CronPin is a dead man's switch for cron jobs. Instead of waiting for
+something to break, it assumes your job is dead unless a ping arrives on
+schedule. Point your job at a ping URL once per run; if the ping never
+arrives before the window closes, the monitor flips to down and CronPin
+escalates to Telegram, Discord, Slack or email. The next ping marks it back
+up and resolves the alert.
+
+Ping ingest is GET /ping/<token> — no auth by design, the 32-hex token in
+the URL is the credential, rate limited to 100 pings/min/token. A watchdog
+endpoint computes the most recent due time from each monitor's cron schedule
+(UTC) and alerts when now > due + grace_seconds with no ping in the window:
+one alert per down-episode, no duplicates.
+
+Live site: https://cronpin.vercel.app
+
+## Key links
+
+- Landing page: https://cronpin.vercel.app/
+- Sign up: https://cronpin.vercel.app/signup
+- Public status pages: https://cronpin.vercel.app/status/{slug}
+- Source: https://github.com/webdevshayan/cronpin

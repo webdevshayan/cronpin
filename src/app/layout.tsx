@@ -16,6 +16,26 @@ const themeInit = `(function(){try{var t=null;try{t=localStorage.getItem("cronpi
 if(t!=="light"&&t!=="dark"){t="light"}
 document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "CronPin",
+      url: "https://cronpin.vercel.app",
+      description:
+        "Dead-man-switch cron monitoring: if a heartbeat does not arrive on schedule, CronPin escalates.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "CronPin",
+      url: "https://cronpin.vercel.app",
+      description:
+        "Point your cron jobs at a ping URL; missed heartbeats escalate to Telegram, Discord, Slack or email.",
+    },
+  ],
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   let session: { uid: number } | null = null;
   try {
@@ -29,6 +49,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <main>
           <header className="masthead">
             <Link href="/" className="wordmark">
